@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 a 0 — Edição Celeste | Monte a seleção dos títulos do Cruzeiro</title>
+  <meta name="description" content="Inspirado no jogo viral 7 a 0: sorteie os elencos campeões do Cruzeiro, escolha um craque por sorteio, defina a posição e monte sua escalação dos sonhos celeste." />
+  <style>
+/* ============================================================================
+ *  7 A 0 — EDIÇÃO CELESTE
+ *  Identidade visual: azul Cruzeiro + branco + estrela do Cruzeiro do Sul.
+ * ========================================================================== */
+
+:root {
+  --azul:        #0a3d91;   /* azul Cruzeiro */
+  --azul-escuro: #062a66;
+  --azul-noite:  #041a40;
+  --azul-claro:  #2f6bd6;
+  --branco:      #ffffff;
+  --gelo:        #eaf1ff;
+  --ouro:        #ffcf3f;
+  --verde:       #1faa59;
+  --vermelho:    #e23b4d;
+  --cinza:       #9fb2d6;
+  --radius:      16px;
+  --sombra:      0 12px 40px rgba(4, 26, 64, .35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--azul-claro) 0%, transparent 60%),
+    linear-gradient(160deg, var(--azul) 0%, var(--azul-noite) 100%);
+  color: var(--branco);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+
+.btn-primary {
+  background: var(--ouro);
+  color: var(--azul-noite);
+  padding: 14px 22px;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px rgba(255, 207, 63, .35);
+}
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.btn-primary:not(:disabled):hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, .08);
+  color: var(--branco);
+  padding: 14px 22px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, .16); }
+
+/* ----------------------------- Telas ------------------------------------ */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ====================== TELA INICIAL ====================== */
+.start-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 22px 60px;
+  text-align: center;
+}
+.brand { margin-bottom: 18px; }
+.brand-star {
+  font-size: 2.4rem;
+  color: var(--ouro);
+  filter: drop-shadow(0 0 14px rgba(255, 207, 63, .6));
+}
+.brand h1 {
+  font-size: clamp(4rem, 16vw, 7rem);
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -2px;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+}
+.brand h1 span { color: var(--ouro); }
+.brand-sub {
+  font-weight: 800;
+  letter-spacing: 6px;
+  margin-top: 6px;
+  color: var(--gelo);
+  font-size: clamp(.9rem, 3.5vw, 1.3rem);
+}
+.start-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--gelo);
+  margin: 22px auto 30px;
+  max-width: 560px;
+}
+.start-lead strong { color: var(--ouro); }
+
+.how {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 34px;
+  text-align: left;
+}
+.how-step {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  padding: 14px 14px 14px 48px;
+  position: relative;
+  font-size: .92rem;
+  line-height: 1.35;
+}
+.how-step span {
+  position: absolute;
+  left: 12px; top: 12px;
+  width: 26px; height: 26px;
+  background: var(--ouro);
+  color: var(--azul-noite);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 900;
+}
+.how-step strong { color: var(--branco); }
+
+.mode-title { font-size: 1.1rem; margin-bottom: 14px; color: var(--gelo); }
+.mode-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.btn-mode {
+  background: var(--branco);
+  color: var(--azul-noite);
+  padding: 20px 16px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--sombra);
+}
+.btn-mode:hover { transform: translateY(-3px); }
+.mode-name { font-size: 1.3rem; font-weight: 900; }
+.mode-desc { font-size: .82rem; font-weight: 600; color: #4a5a7a; }
+.start-foot { margin-top: 30px; font-size: .8rem; color: var(--cinza); }
+
+/* ====================== TELA DE JOGO ====================== */
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: rgba(4, 26, 64, .55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  position: sticky; top: 0; z-index: 20;
+}
+.btn-icon {
+  background: rgba(255, 255, 255, .1);
+  border: none; color: var(--branco);
+  width: 38px; height: 38px; border-radius: 10px;
+  font-size: 1.2rem; cursor: pointer;
+}
+.btn-icon:hover { background: rgba(255, 255, 255, .2); }
+.logo-mini { font-weight: 900; letter-spacing: .5px; }
+.logo-mini span { color: var(--ouro); }
+.hud { margin-left: auto; display: flex; gap: 10px; }
+.hud-item {
+  background: rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  padding: 6px 12px;
+  text-align: center;
+  min-width: 60px;
+}
+.hud-label { display: block; font-size: .62rem; letter-spacing: 1px; color: var(--cinza); text-transform: uppercase; }
+.hud-item span:last-child { font-weight: 900; font-size: 1.05rem; }
+#hud-nota { color: var(--ouro); }
+
+.game-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 22px;
+  align-items: start;
+}
+
+/* ----------------------------- Campo ------------------------------------ */
+.pitch-wrap { position: sticky; top: 80px; }
+.pitch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 8%, transparent 8% 16%),
+    linear-gradient(180deg, #157a3a, #0c5a2a);
+  border: 3px solid rgba(255, 255, 255, .25);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.pitch::before { /* círculo central */
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 26%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+}
+.pitch::after { /* linha do meio */
+  content: "";
+  position: absolute; left: 0; top: 50%;
+  width: 100%; height: 2px;
+  background: rgba(255, 255, 255, .35);
+}
+.pitch-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  cursor: default;
+}
+.pitch-slot.empty {
+  opacity: .8;
+}
+.pitch-slot.empty .pitch-plus {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, .6);
+  display: grid; place-items: center;
+  font-size: 1.5rem; font-weight: 700;
+  background: rgba(0, 0, 0, .15);
+}
+.pitch-slot.filled { cursor: pointer; }
+.pitch-slot.filled::before {
+  content: "";
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--branco), var(--gelo));
+  border: 3px solid var(--ouro);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+.pitch-slot.filled:hover::before { border-color: var(--vermelho); }
+.pitch-rating {
+  position: absolute;
+  top: -6px; right: 6px;
+  background: var(--ouro);
+  color: var(--azul-noite);
+  font-size: .68rem; font-weight: 900;
+  padding: 1px 5px; border-radius: 8px;
+  z-index: 2;
+}
+.pitch-name {
+  font-size: .72rem; font-weight: 800;
+  background: rgba(4, 26, 64, .85);
+  padding: 2px 6px; border-radius: 6px;
+  max-width: 80px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.pitch-pos { font-size: .6rem; font-weight: 700; color: var(--ouro); letter-spacing: .5px; }
+
+/* --------------------------- Elenco sorteado ---------------------------- */
+.squad-card {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--sombra);
+}
+.squad-header { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.squad-badge {
+  background: var(--ouro);
+  color: var(--azul-noite);
+  font-weight: 900;
+  font-size: 1.1rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  min-width: 64px; text-align: center;
+}
+.squad-title h2 { font-size: 1.15rem; line-height: 1.1; }
+.squad-title p { font-size: .82rem; color: var(--gelo); margin-top: 4px; }
+.squad-need {
+  font-size: .82rem; color: var(--cinza);
+  background: rgba(0, 0, 0, .2);
+  padding: 8px 12px; border-radius: 10px;
+  margin-bottom: 14px;
+}
+.squad-need strong { color: var(--ouro); letter-spacing: 1px; }
+
+.player-list { display: flex; flex-direction: column; gap: 8px; }
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, .05);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--branco);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .12s, border-color .12s, transform .1s;
+}
+.player:not(.disabled):hover { background: rgba(255, 255, 255, .12); transform: translateX(2px); }
+.player.selected { border-color: var(--ouro); background: rgba(255, 207, 63, .14); }
+.player.disabled { opacity: .42; cursor: not-allowed; }
+.player-rating {
+  background: var(--ouro);
+  color: var(--azul-noite);
+  font-weight: 900;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.player-rating.hidden-rating { background: rgba(255, 255, 255, .2); color: var(--branco); }
+.player-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.player-name { font-weight: 800; font-size: .98rem; }
+.player-pos { font-size: .72rem; font-weight: 700; opacity: .85; }
+.pos-GOL { color: #ffd166; }
+.pos-LAT { color: #06d6a0; }
+.pos-ZAG { color: #4cc9f0; }
+.pos-VOL { color: #b8c0ff; }
+.pos-MEI { color: #f4a261; }
+.pos-ATA { color: #ff7b9c; }
+.player-tag {
+  font-size: .68rem; font-weight: 800;
+  padding: 3px 8px; border-radius: 8px;
+  flex-shrink: 0;
+}
+.player-tag.used { background: rgba(31, 170, 89, .25); color: #6ee7a0; }
+.player-tag.full { background: rgba(226, 59, 77, .22); color: #ff9aa6; }
+
+.squad-actions { display: flex; gap: 10px; margin-top: 16px; }
+.squad-actions .btn { flex: 1; }
+
+/* ====================== TELA DE RESULTADO ====================== */
+.result-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 22px 60px;
+  text-align: center;
+}
+.result-head { font-size: 1.1rem; color: var(--gelo); font-weight: 700; }
+.result-placar {
+  font-size: clamp(3.4rem, 14vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin: 6px 0;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+}
+.result-placar.v-top  { color: var(--ouro); }
+.result-placar.v-great{ color: #6ee7a0; }
+.result-placar.v-good { color: #4cc9f0; }
+.result-placar.v-mid  { color: var(--gelo); }
+.result-placar.v-low  { color: #ff9aa6; }
+.result-verdict { font-size: 1.05rem; color: var(--gelo); margin-bottom: 24px; }
+
+.result-media-box {
+  display: inline-flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: var(--radius);
+  padding: 14px 34px;
+  margin-bottom: 26px;
+}
+.result-media-label { font-size: .7rem; letter-spacing: 2px; color: var(--cinza); }
+.result-media { font-size: 2.6rem; font-weight: 900; color: var(--ouro); }
+
+.result-list { list-style: none; text-align: left; margin-bottom: 18px; }
+.result-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto 44px;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, .06);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 7px;
+}
+.res-pos { font-weight: 900; color: var(--ouro); font-size: .82rem; }
+.res-name { font-weight: 800; }
+.res-from { font-size: .76rem; color: var(--cinza); }
+.res-rating {
+  background: var(--ouro); color: var(--azul-noite);
+  font-weight: 900; border-radius: 8px;
+  text-align: center; padding: 3px 0;
+}
+.result-meta { font-size: .85rem; color: var(--cinza); margin-bottom: 22px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* ====================== MODAL ====================== */
+.modal {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(4, 16, 40, .7);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+.modal-card {
+  background: linear-gradient(160deg, var(--azul-escuro), var(--azul-noite));
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: var(--radius);
+  padding: 26px;
+  max-width: 440px; width: 100%;
+  position: relative;
+  box-shadow: var(--sombra);
+}
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; color: var(--cinza);
+  font-size: 1.8rem; cursor: pointer; line-height: 1;
+}
+.modal-close:hover { color: var(--branco); }
+.modal-card h3 { font-size: 1.25rem; margin-bottom: 4px; padding-right: 24px; }
+.modal-sub { font-size: .85rem; color: var(--cinza); margin-bottom: 18px; }
+.pos-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pos-option {
+  background: rgba(255, 255, 255, .07);
+  border: 2px solid rgba(255, 255, 255, .14);
+  border-radius: 12px;
+  padding: 16px 12px;
+  color: var(--branco);
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: inherit;
+  transition: border-color .12s, background .12s, transform .1s;
+}
+.pos-option:hover { border-color: var(--ouro); background: rgba(255, 207, 63, .12); transform: translateY(-2px); }
+.pos-option-short { font-weight: 900; font-size: 1.3rem; color: var(--ouro); }
+.pos-option-label { font-size: .82rem; font-weight: 600; }
+
+/* ====================== RESPONSIVO ====================== */
+@media (max-width: 860px) {
+  .game-main { grid-template-columns: 1fr; }
+  .pitch-wrap { position: static; max-width: 420px; margin: 0 auto; width: 100%; }
+  .hud-item { min-width: 50px; padding: 5px 8px; }
+}
+@media (max-width: 520px) {
+  .how { grid-template-columns: 1fr; }
+  .mode-buttons { grid-template-columns: 1fr; }
+  .hud { gap: 6px; }
+  .hud-item:nth-child(1) { display: none; } /* esconde "Modo" no mobile */
+  .game-header { gap: 8px; padding: 10px 12px; }
+  .pitch-slot { width: 60px; }
+  .pitch-name { font-size: .64rem; max-width: 66px; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====================== TELA INICIAL ====================== -->
+  <section id="screen-start" class="screen active">
+    <div class="start-wrap">
+      <div class="brand">
+        <div class="brand-star">★</div>
+        <h1>7 <span>a</span> 0</h1>
+        <div class="brand-sub">EDIÇÃO CELESTE</div>
+      </div>
+
+      <p class="start-lead">
+        O jogo que virou febre, agora com a história do <strong>Cruzeiro</strong>.
+        Sorteie os elencos campeões, escolha <strong>um craque por vez</strong>,
+        defina a posição e monte a <strong>escalação dos sonhos</strong>.
+      </p>
+
+      <div class="how">
+        <div class="how-step"><span>1</span> O sistema <strong>sorteia</strong> um elenco campeão</div>
+        <div class="how-step"><span>2</span> Você escolhe <strong>1 atleta</strong> e a posição dele</div>
+        <div class="how-step"><span>3</span> Se quiser, <strong>sorteia outro título</strong></div>
+        <div class="how-step"><span>4</span> Complete os <strong>11 titulares</strong> e receba sua <strong>nota</strong></div>
+      </div>
+
+      <h3 class="mode-title">Escolha o modo de jogo</h3>
+      <div class="mode-buttons">
+        <button id="btn-classico" class="btn btn-mode">
+          <span class="mode-name">Clássico</span>
+          <span class="mode-desc">Notas dos atletas visíveis</span>
+        </button>
+        <button id="btn-almanaque" class="btn btn-mode">
+          <span class="mode-name">Almanaque</span>
+          <span class="mode-desc">Notas ocultas — só pro torcedor raiz</span>
+        </button>
+      </div>
+
+      <p class="start-foot">🦊 Feito para a Nação Azul • Conteúdo de fã, não oficial</p>
+    </div>
+  </section>
+
+  <!-- ====================== TELA DE JOGO ====================== -->
+  <section id="screen-game" class="screen">
+    <header class="game-header">
+      <button id="btn-voltar" class="btn-icon" title="Voltar ao início">←</button>
+      <div class="logo-mini">★ 7 a 0 <span>Celeste</span></div>
+      <div class="hud">
+        <div class="hud-item"><span class="hud-label">Modo</span><span id="hud-mode">—</span></div>
+        <div class="hud-item"><span class="hud-label">Time</span><span id="hud-progress">0/11</span></div>
+        <div class="hud-item"><span class="hud-label">Nota</span><span id="hud-nota">—</span></div>
+        <div class="hud-item"><span class="hud-label">Sorteios</span><span id="hud-resorteios">0</span></div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <!-- Campo / escalação -->
+      <div class="pitch-wrap">
+        <div id="pitch" class="pitch"></div>
+      </div>
+
+      <!-- Elenco sorteado -->
+      <aside class="squad-wrap">
+        <div id="squad-card" class="squad-card"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ====================== TELA DE RESULTADO ====================== -->
+  <section id="screen-result" class="screen">
+    <div class="result-wrap">
+      <h2 class="result-head">Sua escalação dos sonhos</h2>
+      <div id="result-placar" class="result-placar">7 a 0</div>
+      <p id="result-verdict" class="result-verdict"></p>
+
+      <div class="result-media-box">
+        <span class="result-media-label">NOTA FINAL</span>
+        <span id="result-media" class="result-media">0.0</span>
+      </div>
+
+      <ul id="result-list" class="result-list"></ul>
+
+      <p class="result-meta">Re-sorteios usados: <strong id="result-resorteios">0</strong></p>
+
+      <div class="result-actions">
+        <button id="btn-share" class="btn btn-primary">📲 Compartilhar</button>
+        <button id="btn-restart" class="btn btn-ghost">🔁 Jogar de novo</button>
+        <button id="btn-home" class="btn btn-ghost">🏠 Início</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== MODAL ESCOLHA DE POSIÇÃO ====================== -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close">×</button>
+      <h3 id="modal-title">Escolha a posição</h3>
+      <p id="modal-sub" class="modal-sub"></p>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+/* ============================================================================
+ *  7 A 0 — EDIÇÃO CELESTE
+ *  Base de dados dos elencos campeões do Cruzeiro.
+ *
+ *  Cada "título" funciona como uma "seleção sorteada" no jogo 7 a 0 original.
+ *  Em vez de sortear uma seleção nacional + ano de Copa, sorteamos um
+ *  elenco campeão do Cruzeiro (ano + competição). O jogador escolhe UM atleta
+ *  daquele elenco e define em qual posição do seu time ele vai atuar.
+ *
+ *  Posições (categorias):
+ *    GOL  - Goleiro
+ *    LAT  - Lateral (direito ou esquerdo)
+ *    ZAG  - Zagueiro
+ *    VOL  - Volante
+ *    MEI  - Meia / meio-campista
+ *    ATA  - Atacante
+ *
+ *  "rating" é a nota do atleta (0-99) — exibida no modo Clássico e oculta
+ *  no modo Almanaque, exatamente como no 7 a 0.
+ * ========================================================================== */
+
+const SQUADS = [
+  {
+    id: "1966",
+    year: 1966,
+    comp: "Taça Brasil",
+    title: "Cruzeiro 1966 — Taça Brasil",
+    desc: "O primeiro título nacional, batendo o Santos de Pelé na final.",
+    players: [
+      { name: "Raul",          pos: "GOL", rating: 82 },
+      { name: "Pedro Paulo",   pos: "LAT", rating: 80 },
+      { name: "Procópio",      pos: "LAT", rating: 79 },
+      { name: "Zé Carlos",     pos: "ZAG", rating: 83 },
+      { name: "Nilton",        pos: "ZAG", rating: 80 },
+      { name: "Piazza",        pos: "VOL", rating: 91 },
+      { name: "Zaqueu",        pos: "VOL", rating: 79 },
+      { name: "Dirceu Lopes",  pos: "MEI", rating: 93 },
+      { name: "Tostão",        pos: "ATA", rating: 95 },
+      { name: "Natal",         pos: "ATA", rating: 82 },
+      { name: "Hilton Oliveira",pos: "ATA", rating: 81 },
+      { name: "Evaldo",        pos: "ATA", rating: 80 },
+    ],
+  },
+  {
+    id: "1976",
+    year: 1976,
+    comp: "Copa Libertadores",
+    title: "Cruzeiro 1976 — Libertadores",
+    desc: "Primeira Libertadores celeste, vencendo o River Plate no playoff.",
+    players: [
+      { name: "Raul Plassmann",  pos: "GOL", rating: 90 },
+      { name: "Nelinho",         pos: "LAT", rating: 90 },
+      { name: "Vanderlei",       pos: "LAT", rating: 81 },
+      { name: "Osmar Guarnelli", pos: "ZAG", rating: 82 },
+      { name: "Darci Menezes",   pos: "ZAG", rating: 80 },
+      { name: "Piazza",          pos: "ZAG", rating: 90 },
+      { name: "Zé Carlos",       pos: "VOL", rating: 82 },
+      { name: "Eduardo",         pos: "VOL", rating: 84 },
+      { name: "Joãozinho",       pos: "MEI", rating: 86 },
+      { name: "Roberto Batata",  pos: "MEI", rating: 85 },
+      { name: "Palhinha",        pos: "ATA", rating: 88 },
+      { name: "Jairzinho",       pos: "ATA", rating: 89 },
+    ],
+  },
+  {
+    id: "1993",
+    year: 1993,
+    comp: "Copa do Brasil",
+    title: "Cruzeiro 1993 — Copa do Brasil",
+    desc: "Primeira Copa do Brasil, com um jovem Fenômeno começando a brilhar.",
+    players: [
+      { name: "Paulo César",   pos: "GOL", rating: 80 },
+      { name: "Nonato",        pos: "LAT", rating: 81 },
+      { name: "Celso",         pos: "LAT", rating: 78 },
+      { name: "Adílson",       pos: "ZAG", rating: 82 },
+      { name: "Ronaldo Guiaro",pos: "ZAG", rating: 80 },
+      { name: "Douglas",       pos: "VOL", rating: 81 },
+      { name: "Boiadeiro",     pos: "VOL", rating: 80 },
+      { name: "Luís Fernando", pos: "MEI", rating: 82 },
+      { name: "Charles",       pos: "MEI", rating: 82 },
+      { name: "Ronaldo",       pos: "ATA", rating: 96 },
+      { name: "Marquinhos",    pos: "ATA", rating: 81 },
+    ],
+  },
+  {
+    id: "1997",
+    year: 1997,
+    comp: "Copa Libertadores",
+    title: "Cruzeiro 1997 — Libertadores",
+    desc: "O bi continental, batendo o Sporting Cristal na grande final.",
+    players: [
+      { name: "Dida",            pos: "GOL", rating: 89 },
+      { name: "Vítor",           pos: "LAT", rating: 80 },
+      { name: "Nonato",          pos: "LAT", rating: 81 },
+      { name: "Wilson Gottardo", pos: "ZAG", rating: 83 },
+      { name: "Gélson Baresi",   pos: "ZAG", rating: 82 },
+      { name: "Fabinho",         pos: "VOL", rating: 80 },
+      { name: "Ricardinho",      pos: "VOL", rating: 85 },
+      { name: "Edílson",         pos: "MEI", rating: 87 },
+      { name: "Palhinha",        pos: "ATA", rating: 83 },
+      { name: "Marcelo Ramos",   pos: "ATA", rating: 84 },
+      { name: "Donizete Oliveira",pos: "ATA", rating: 84 },
+    ],
+  },
+  {
+    id: "2000",
+    year: 2000,
+    comp: "Copa do Brasil",
+    title: "Cruzeiro 2000 — Copa do Brasil",
+    desc: "Bi da Copa do Brasil, com Geovanni e Sorín encantando.",
+    players: [
+      { name: "Gomes",        pos: "GOL", rating: 83 },
+      { name: "Maurinho",     pos: "LAT", rating: 79 },
+      { name: "Sorín",        pos: "LAT", rating: 87 },
+      { name: "Cris",         pos: "ZAG", rating: 85 },
+      { name: "Edílson Capetinha", pos: "ZAG", rating: 80 },
+      { name: "Ricardinho",   pos: "VOL", rating: 84 },
+      { name: "Wendell",      pos: "VOL", rating: 79 },
+      { name: "Geovanni",     pos: "MEI", rating: 88 },
+      { name: "Fábio Júnior", pos: "ATA", rating: 82 },
+      { name: "Oséas",        pos: "ATA", rating: 83 },
+      { name: "Marcelo Ramos",pos: "ATA", rating: 83 },
+    ],
+  },
+  {
+    id: "2003",
+    year: 2003,
+    comp: "Tríplice Coroa",
+    title: "Cruzeiro 2003 — Tríplice Coroa",
+    desc: "Brasileirão, Copa do Brasil e Mineiro no mesmo ano. O esquadrão de Alex.",
+    players: [
+      { name: "Gomes",          pos: "GOL", rating: 85 },
+      { name: "Maicon",         pos: "LAT", rating: 86 },
+      { name: "Leandro Guerreiro",pos: "LAT", rating: 80 },
+      { name: "Luisão",         pos: "ZAG", rating: 86 },
+      { name: "Cris",           pos: "ZAG", rating: 87 },
+      { name: "Edu Dracena",    pos: "ZAG", rating: 82 },
+      { name: "Augusto Recife", pos: "VOL", rating: 82 },
+      { name: "Maldonado",      pos: "VOL", rating: 83 },
+      { name: "Alex",           pos: "MEI", rating: 94 },
+      { name: "Jussiê",         pos: "MEI", rating: 84 },
+      { name: "Aristizábal",    pos: "ATA", rating: 85 },
+      { name: "Deivid",         pos: "ATA", rating: 84 },
+      { name: "Mota",           pos: "ATA", rating: 82 },
+    ],
+  },
+  {
+    id: "2013",
+    year: 2013,
+    comp: "Campeonato Brasileiro",
+    title: "Cruzeiro 2013 — Brasileirão",
+    desc: "Campeão brasileiro com sobras, futebol vistoso de Everton e Goulart.",
+    players: [
+      { name: "Fábio",          pos: "GOL", rating: 89 },
+      { name: "Mayke",          pos: "LAT", rating: 81 },
+      { name: "Egídio",         pos: "LAT", rating: 82 },
+      { name: "Dedé",           pos: "ZAG", rating: 89 },
+      { name: "Bruno Rodrigo",  pos: "ZAG", rating: 82 },
+      { name: "Nilton",         pos: "VOL", rating: 83 },
+      { name: "Lucas Silva",    pos: "VOL", rating: 84 },
+      { name: "Everton Ribeiro",pos: "MEI", rating: 90 },
+      { name: "Ricardo Goulart",pos: "MEI", rating: 89 },
+      { name: "Dagoberto",      pos: "ATA", rating: 83 },
+      { name: "Marcelo Moreno", pos: "ATA", rating: 85 },
+      { name: "Vinícius Araújo",pos: "ATA", rating: 79 },
+    ],
+  },
+  {
+    id: "2014",
+    year: 2014,
+    comp: "Campeonato Brasileiro",
+    title: "Cruzeiro 2014 — Brasileirão (Bi)",
+    desc: "Bicampeonato brasileiro seguido, time maduro e dominante.",
+    players: [
+      { name: "Fábio",          pos: "GOL", rating: 89 },
+      { name: "Ceará",          pos: "LAT", rating: 81 },
+      { name: "Egídio",         pos: "LAT", rating: 82 },
+      { name: "Dedé",           pos: "ZAG", rating: 89 },
+      { name: "Manoel",         pos: "ZAG", rating: 81 },
+      { name: "Henrique",       pos: "VOL", rating: 84 },
+      { name: "Lucas Silva",    pos: "VOL", rating: 85 },
+      { name: "Everton Ribeiro",pos: "MEI", rating: 89 },
+      { name: "Ricardo Goulart",pos: "MEI", rating: 90 },
+      { name: "Júlio Baptista", pos: "MEI", rating: 84 },
+      { name: "Marcelo Moreno", pos: "ATA", rating: 86 },
+      { name: "Borges",         pos: "ATA", rating: 81 },
+    ],
+  },
+  {
+    id: "2017",
+    year: 2017,
+    comp: "Copa do Brasil",
+    title: "Cruzeiro 2017 — Copa do Brasil",
+    desc: "A Copa do Brasil da retomada, com a magia de Arrascaeta.",
+    players: [
+      { name: "Fábio",        pos: "GOL", rating: 88 },
+      { name: "Edílson",      pos: "LAT", rating: 82 },
+      { name: "Egídio",       pos: "LAT", rating: 82 },
+      { name: "Léo",          pos: "ZAG", rating: 83 },
+      { name: "Murilo",       pos: "ZAG", rating: 81 },
+      { name: "Henrique",     pos: "VOL", rating: 84 },
+      { name: "Ariel Cabral", pos: "VOL", rating: 81 },
+      { name: "Thiago Neves", pos: "MEI", rating: 86 },
+      { name: "Arrascaeta",   pos: "MEI", rating: 91 },
+      { name: "Robinho",      pos: "MEI", rating: 84 },
+      { name: "Sassá",        pos: "ATA", rating: 81 },
+      { name: "Raniel",       pos: "ATA", rating: 79 },
+    ],
+  },
+  {
+    id: "2018",
+    year: 2018,
+    comp: "Copa do Brasil",
+    title: "Cruzeiro 2018 — Copa do Brasil (Bi)",
+    desc: "Pentacampeão da Copa do Brasil, bi seguido com Fred e Arrascaeta.",
+    players: [
+      { name: "Fábio",        pos: "GOL", rating: 88 },
+      { name: "Edílson",      pos: "LAT", rating: 82 },
+      { name: "Dodô",         pos: "LAT", rating: 81 },
+      { name: "Dedé",         pos: "ZAG", rating: 87 },
+      { name: "Léo",          pos: "ZAG", rating: 83 },
+      { name: "Henrique",     pos: "VOL", rating: 83 },
+      { name: "Lucas Silva",  pos: "VOL", rating: 84 },
+      { name: "Thiago Neves", pos: "MEI", rating: 85 },
+      { name: "Arrascaeta",   pos: "MEI", rating: 92 },
+      { name: "Robinho",      pos: "MEI", rating: 84 },
+      { name: "Fred",         pos: "ATA", rating: 87 },
+      { name: "Sassá",        pos: "ATA", rating: 80 },
+    ],
+  },
+];
+
+/* ----------------------------------------------------------------------------
+ *  Formação 4-3-3 — 11 posições do time dos sonhos.
+ *  Cada slot aceita uma ou mais categorias de posição (compatibilidade),
+ *  igual ao 7 a 0: a vaga de zagueiro só aceita zagueiro, etc.
+ * -------------------------------------------------------------------------- */
+const FORMATION = [
+  { id: "GOL",  label: "Goleiro",          short: "GOL", accepts: ["GOL"],        row: 0, col: 2 },
+  { id: "LD",   label: "Lateral Direito",  short: "LD",  accepts: ["LAT"],        row: 1, col: 4 },
+  { id: "ZAG1", label: "Zagueiro",         short: "ZAG", accepts: ["ZAG"],        row: 1, col: 3 },
+  { id: "ZAG2", label: "Zagueiro",         short: "ZAG", accepts: ["ZAG"],        row: 1, col: 1 },
+  { id: "LE",   label: "Lateral Esquerdo", short: "LE",  accepts: ["LAT"],        row: 1, col: 0 },
+  { id: "VOL",  label: "Volante",          short: "VOL", accepts: ["VOL", "MEI"], row: 2, col: 2 },
+  { id: "MC1",  label: "Meia",             short: "MEI", accepts: ["MEI", "VOL"], row: 2, col: 4 },
+  { id: "MC2",  label: "Meia",             short: "MEI", accepts: ["MEI", "VOL"], row: 2, col: 0 },
+  { id: "PE",   label: "Ponta Esquerda",   short: "ATA", accepts: ["ATA", "MEI"], row: 3, col: 0 },
+  { id: "CA",   label: "Centroavante",     short: "ATA", accepts: ["ATA"],        row: 3, col: 2 },
+  { id: "PD",   label: "Ponta Direita",    short: "ATA", accepts: ["ATA", "MEI"], row: 3, col: 4 },
+];
+
+const POS_NAMES = {
+  GOL: "Goleiro",
+  LAT: "Lateral",
+  ZAG: "Zagueiro",
+  VOL: "Volante",
+  MEI: "Meia",
+  ATA: "Atacante",
+};
+
+/* ============================================================================
+ *  7 A 0 — EDIÇÃO CELESTE  |  Lógica do jogo
+ *
+ *  Fluxo (igual ao 7 a 0 original):
+ *   1) O sistema SORTEIA um elenco campeão do Cruzeiro.
+ *   2) Você ESCOLHE UM atleta daquele elenco e define a POSIÇÃO em que ele
+ *      vai atuar no seu time (respeitando a compatibilidade da vaga).
+ *   3) Se não gostar do elenco sorteado, pode SORTEAR OUTRO.
+ *   4) Repete posição por posição até completar os 11 titulares.
+ *   5) No fim, sua escalação recebe uma NOTA (média dos atletas).
+ *
+ *  Modos:
+ *   - Clássico  : notas dos atletas visíveis (mais fácil).
+ *   - Almanaque : notas ocultas — vale o conhecimento da história celeste.
+ * ========================================================================== */
+
+const State = {
+  mode: "classico",        // "classico" | "almanaque"
+  slots: {},               // { slotId: { ...player, fromSquadId } }
+  usedPlayers: new Set(),  // "squadId::nome" já escalados
+  currentSquad: null,      // elenco sorteado no momento
+  selectedPlayerIdx: null, // índice do atleta selecionado no elenco atual
+  reSorteios: 0,           // contador de re-sorteios
+  picksOrder: [],          // ordem de preenchimento (para desfazer)
+};
+
+/* ----------------------------- Utilidades ------------------------------- */
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Vagas ainda abertas na formação
+function emptySlots() {
+  return FORMATION.filter((slot) => !State.slots[slot.id]);
+}
+
+// O atleta cabe em alguma vaga aberta?
+function playerFitsAnySlot(player) {
+  return emptySlots().some((slot) => slot.accepts.includes(player.pos));
+}
+
+// Vagas abertas compatíveis com a posição do atleta
+function compatibleSlots(player) {
+  return emptySlots().filter((slot) => slot.accepts.includes(player.pos));
+}
+
+function playerKey(squadId, name) {
+  return `${squadId}::${name}`;
+}
+
+/* ----------------------------- Sorteio ---------------------------------- */
+
+// Sorteia um elenco que tenha PELO MENOS um atleta encaixável numa vaga aberta.
+function drawSquad() {
+  const open = emptySlots();
+  if (open.length === 0) return null;
+
+  // Categorias ainda necessárias
+  const neededCats = new Set();
+  open.forEach((slot) => slot.accepts.forEach((c) => neededCats.add(c)));
+
+  // Elencos que ainda têm algum atleta útil (não escalado e que encaixe)
+  const candidates = SQUADS.filter((squad) =>
+    squad.players.some(
+      (p) =>
+        !State.usedPlayers.has(playerKey(squad.id, p.name)) &&
+        playerFitsAnySlot(p)
+    )
+  );
+
+  const pool = candidates.length ? candidates : SQUADS;
+  return pickRandom(pool);
+}
+
+function newDraw(isReSorteio) {
+  const squad = drawSquad();
+  if (!squad) return;
+  State.currentSquad = squad;
+  State.selectedPlayerIdx = null;
+  if (isReSorteio) State.reSorteios++;
+  renderSquad();
+  renderHUD();
+}
+
+/* ----------------------------- Render ----------------------------------- */
+
+function renderHUD() {
+  const filled = Object.keys(State.slots).length;
+  $("#hud-progress").textContent = `${filled}/11`;
+  $("#hud-resorteios").textContent = State.reSorteios;
+
+  const modeLabel = State.mode === "classico" ? "Clássico" : "Almanaque";
+  $("#hud-mode").textContent = modeLabel;
+
+  // Nota parcial (média dos já escalados)
+  const picked = Object.values(State.slots);
+  if (picked.length) {
+    const media =
+      picked.reduce((s, p) => s + p.rating, 0) / picked.length;
+    $("#hud-nota").textContent = media.toFixed(1);
+  } else {
+    $("#hud-nota").textContent = "—";
+  }
+}
+
+function renderSquad() {
+  const squad = State.currentSquad;
+  const box = $("#squad-card");
+  if (!squad) {
+    box.innerHTML = "";
+    return;
+  }
+
+  const open = emptySlots();
+  const nextSlots = open.map((s) => s.short).join(" · ");
+
+  const playersHTML = squad.players
+    .map((p, idx) => {
+      const used = State.usedPlayers.has(playerKey(squad.id, p.name));
+      const fits = playerFitsAnySlot(p);
+      const disabled = used || !fits;
+      const selected = State.selectedPlayerIdx === idx;
+      const notaHTML =
+        State.mode === "classico"
+          ? `<span class="player-rating">${p.rating}</span>`
+          : `<span class="player-rating hidden-rating">?</span>`;
+      const tag = used
+        ? `<span class="player-tag used">Escalado</span>`
+        : !fits
+        ? `<span class="player-tag full">Sem vaga</span>`
+        : "";
+      return `
+        <button class="player ${selected ? "selected" : ""} ${
+        disabled ? "disabled" : ""
+      }" data-idx="${idx}" ${disabled ? "disabled" : ""}>
+          ${notaHTML}
+          <span class="player-info">
+            <span class="player-name">${p.name}</span>
+            <span class="player-pos pos-${p.pos}">${POS_NAMES[p.pos]}</span>
+          </span>
+          ${tag}
+        </button>`;
+    })
+    .join("");
+
+  box.innerHTML = `
+    <div class="squad-header">
+      <div class="squad-badge">${squad.year}</div>
+      <div class="squad-title">
+        <h2>${squad.comp}</h2>
+        <p>${squad.desc}</p>
+      </div>
+    </div>
+    <div class="squad-need">Vagas abertas: <strong>${nextSlots}</strong></div>
+    <div class="player-list">${playersHTML}</div>
+    <div class="squad-actions">
+      <button id="btn-resorteio" class="btn btn-ghost">🎲 Sortear outro título</button>
+      <button id="btn-confirmar" class="btn btn-primary" disabled>Escalar atleta →</button>
+    </div>
+  `;
+
+  // Eventos dos atletas
+  $$("#squad-card .player").forEach((el) => {
+    if (el.disabled) return;
+    el.addEventListener("click", () => {
+      State.selectedPlayerIdx = Number(el.dataset.idx);
+      renderSquad();
+    });
+  });
+
+  $("#btn-resorteio").addEventListener("click", () => newDraw(true));
+  const confirmBtn = $("#btn-confirmar");
+  if (State.selectedPlayerIdx !== null) {
+    confirmBtn.disabled = false;
+    confirmBtn.addEventListener("click", openPositionChooser);
+  }
+}
+
+function renderPitch() {
+  const pitch = $("#pitch");
+  pitch.innerHTML = FORMATION.map((slot) => {
+    const p = State.slots[slot.id];
+    const topPct = 8 + slot.row * 27; // 4 linhas
+    const leftPct = 8 + (slot.col / 4) * 84;
+    if (p) {
+      const nota =
+        State.mode === "classico"
+          ? `<span class="pitch-rating">${p.rating}</span>`
+          : "";
+      return `
+        <div class="pitch-slot filled" style="top:${topPct}%;left:${leftPct}%"
+             data-slot="${slot.id}" title="Clique para remover">
+          ${nota}
+          <span class="pitch-name">${p.name}</span>
+          <span class="pitch-pos">${slot.short}</span>
+        </div>`;
+    }
+    return `
+      <div class="pitch-slot empty" style="top:${topPct}%;left:${leftPct}%">
+        <span class="pitch-plus">+</span>
+        <span class="pitch-pos">${slot.short}</span>
+      </div>`;
+  }).join("");
+
+  // Remover atleta ao clicar
+  $$("#pitch .pitch-slot.filled").forEach((el) => {
+    el.addEventListener("click", () => removeFromSlot(el.dataset.slot));
+  });
+}
+
+/* ------------------------- Escolha de posição --------------------------- */
+
+function openPositionChooser() {
+  const squad = State.currentSquad;
+  const player = squad.players[State.selectedPlayerIdx];
+  const slots = compatibleSlots(player);
+
+  // Se só há uma vaga compatível, escala direto.
+  if (slots.length === 1) {
+    assignToSlot(slots[0].id, player);
+    return;
+  }
+
+  const optionsHTML = slots
+    .map(
+      (slot) => `
+      <button class="pos-option" data-slot="${slot.id}">
+        <span class="pos-option-short">${slot.short}</span>
+        <span class="pos-option-label">${slot.label}</span>
+      </button>`
+    )
+    .join("");
+
+  $("#modal-title").textContent = `Onde o ${player.name} vai jogar?`;
+  $("#modal-sub").textContent = `${POS_NAMES[player.pos]} — escolha a posição no seu time`;
+  $("#modal-body").innerHTML = `<div class="pos-options">${optionsHTML}</div>`;
+  $("#modal").classList.add("open");
+
+  $$("#modal .pos-option").forEach((el) => {
+    el.addEventListener("click", () => {
+      assignToSlot(el.dataset.slot, player);
+      closeModal();
+    });
+  });
+}
+
+function assignToSlot(slotId, player) {
+  const squad = State.currentSquad;
+  State.slots[slotId] = { ...player, fromSquadId: squad.id, fromTitle: squad.title };
+  State.usedPlayers.add(playerKey(squad.id, player.name));
+  State.picksOrder.push(slotId);
+  State.selectedPlayerIdx = null;
+
+  renderPitch();
+  renderHUD();
+
+  if (emptySlots().length === 0) {
+    finishGame();
+  } else {
+    newDraw(false);
+  }
+}
+
+function removeFromSlot(slotId) {
+  const p = State.slots[slotId];
+  if (!p) return;
+  State.usedPlayers.delete(playerKey(p.fromSquadId, p.name));
+  delete State.slots[slotId];
+  State.picksOrder = State.picksOrder.filter((s) => s !== slotId);
+  renderPitch();
+  renderHUD();
+  // Garante que há um elenco em tela para continuar escalando
+  if (!State.currentSquad || !State.currentSquad.players.some((pl) =>
+      !State.usedPlayers.has(playerKey(State.currentSquad.id, pl.name)) &&
+      playerFitsAnySlot(pl))) {
+    newDraw(false);
+  } else {
+    renderSquad();
+  }
+}
+
+function closeModal() {
+  $("#modal").classList.remove("open");
+}
+
+/* ------------------------------ Final ----------------------------------- */
+
+function verdict(media) {
+  if (media >= 90) return { placar: "7 a 0", txt: "GOLEADA HISTÓRICA! Time dos sonhos celeste.", cls: "v-top" };
+  if (media >= 87) return { placar: "5 a 1", txt: "Esquadrão! Pouca gente segura esse time.", cls: "v-great" };
+  if (media >= 84) return { placar: "3 a 1", txt: "Timaço! Briga por todos os títulos.", cls: "v-good" };
+  if (media >= 81) return { placar: "2 a 1", txt: "Time competitivo, mas dá pra melhorar.", cls: "v-mid" };
+  return { placar: "1 a 0", txt: "Suado... revise suas escolhas no próximo sorteio!", cls: "v-low" };
+}
+
+function finishGame() {
+  const picked = FORMATION.map((slot) => ({ slot, p: State.slots[slot.id] }));
+  const media =
+    picked.reduce((s, x) => s + x.p.rating, 0) / picked.length;
+  const v = verdict(media);
+
+  const listHTML = picked
+    .map(
+      ({ slot, p }) => `
+      <li>
+        <span class="res-pos">${slot.short}</span>
+        <span class="res-name">${p.name}</span>
+        <span class="res-from">${p.fromSquadId}</span>
+        <span class="res-rating">${p.rating}</span>
+      </li>`
+    )
+    .join("");
+
+  $("#result-placar").textContent = v.placar;
+  $("#result-placar").className = `result-placar ${v.cls}`;
+  $("#result-media").textContent = media.toFixed(1);
+  $("#result-verdict").textContent = v.txt;
+  $("#result-list").innerHTML = listHTML;
+  $("#result-resorteios").textContent = State.reSorteios;
+
+  $("#screen-game").classList.remove("active");
+  $("#screen-result").classList.add("active");
+}
+
+/* ------------------------------ Compartilhar ----------------------------- */
+
+function buildShareText() {
+  const picked = FORMATION.map((slot) => {
+    const p = State.slots[slot.id];
+    return `${slot.short}: ${p.name} (${p.fromSquadId})`;
+  });
+  const media =
+    Object.values(State.slots).reduce((s, p) => s + p.rating, 0) / 11;
+  return (
+    `⭐ 7 A 0 — EDIÇÃO CELESTE ⭐\n` +
+    `Minha escalação dos sonhos do Cruzeiro (nota ${media.toFixed(1)}):\n\n` +
+    picked.join("\n") +
+    `\n\nMonte a sua! 🦊💙`
+  );
+}
+
+/* ------------------------------ Controle de telas ------------------------ */
+
+function startGame(mode) {
+  State.mode = mode;
+  State.slots = {};
+  State.usedPlayers = new Set();
+  State.currentSquad = null;
+  State.selectedPlayerIdx = null;
+  State.reSorteios = 0;
+  State.picksOrder = [];
+
+  $("#screen-start").classList.remove("active");
+  $("#screen-result").classList.remove("active");
+  $("#screen-game").classList.add("active");
+
+  renderPitch();
+  renderHUD();
+  newDraw(false);
+}
+
+function resetToStart() {
+  $("#screen-game").classList.remove("active");
+  $("#screen-result").classList.remove("active");
+  $("#screen-start").classList.add("active");
+}
+
+/* ------------------------------ Boot ------------------------------------ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("#btn-classico").addEventListener("click", () => startGame("classico"));
+  $("#btn-almanaque").addEventListener("click", () => startGame("almanaque"));
+
+  $("#btn-restart").addEventListener("click", () => startGame(State.mode));
+  $("#btn-home").addEventListener("click", resetToStart);
+  $("#btn-voltar").addEventListener("click", () => {
+    if (confirm("Sair desta partida e voltar ao início?")) resetToStart();
+  });
+
+  $("#modal-close").addEventListener("click", closeModal);
+  $("#modal").addEventListener("click", (e) => {
+    if (e.target.id === "modal") closeModal();
+  });
+
+  $("#btn-share").addEventListener("click", async () => {
+    const text = buildShareText();
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "7 a 0 — Edição Celeste", text });
+      } else {
+        await navigator.clipboard.writeText(text);
+        const b = $("#btn-share");
+        const old = b.textContent;
+        b.textContent = "✅ Copiado!";
+        setTimeout(() => (b.textContent = old), 1800);
+      }
+    } catch (_) {
+      /* usuário cancelou */
+    }
+  });
+});
+
+</script>
+</body>
+</html>
