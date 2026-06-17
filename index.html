@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 a 0 — Edição Celeste | Monte a seleção dos títulos do Cruzeiro</title>
+  <meta name="description" content="Inspirado no jogo viral 7 a 0: sorteie os elencos campeões do Cruzeiro, escolha um craque por sorteio, defina a posição e monte sua escalação dos sonhos celeste." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====================== TELA INICIAL ====================== -->
+  <section id="screen-start" class="screen active">
+    <div class="start-wrap">
+      <div class="brand">
+        <div class="brand-star">★</div>
+        <h1>7 <span>a</span> 0</h1>
+        <div class="brand-sub">EDIÇÃO CELESTE</div>
+      </div>
+
+      <p class="start-lead">
+        O jogo que virou febre, agora com a história do <strong>Cruzeiro</strong>.
+        Sorteie os elencos campeões, escolha <strong>um craque por vez</strong>,
+        defina a posição e monte a <strong>escalação dos sonhos</strong>.
+      </p>
+
+      <div class="how">
+        <div class="how-step"><span>1</span> O sistema <strong>sorteia</strong> um elenco campeão</div>
+        <div class="how-step"><span>2</span> Você escolhe <strong>1 atleta</strong> e a posição dele</div>
+        <div class="how-step"><span>3</span> Se quiser, <strong>sorteia outro título</strong></div>
+        <div class="how-step"><span>4</span> Complete os <strong>11 titulares</strong> e receba sua <strong>nota</strong></div>
+      </div>
+
+      <h3 class="mode-title">Escolha o modo de jogo</h3>
+      <div class="mode-buttons">
+        <button id="btn-classico" class="btn btn-mode">
+          <span class="mode-name">Clássico</span>
+          <span class="mode-desc">Notas dos atletas visíveis</span>
+        </button>
+        <button id="btn-almanaque" class="btn btn-mode">
+          <span class="mode-name">Almanaque</span>
+          <span class="mode-desc">Notas ocultas — só pro torcedor raiz</span>
+        </button>
+      </div>
+
+      <p class="start-foot">🦊 Feito para a Nação Azul • Conteúdo de fã, não oficial</p>
+    </div>
+  </section>
+
+  <!-- ====================== TELA DE JOGO ====================== -->
+  <section id="screen-game" class="screen">
+    <header class="game-header">
+      <button id="btn-voltar" class="btn-icon" title="Voltar ao início">←</button>
+      <div class="logo-mini">★ 7 a 0 <span>Celeste</span></div>
+      <div class="hud">
+        <div class="hud-item"><span class="hud-label">Modo</span><span id="hud-mode">—</span></div>
+        <div class="hud-item"><span class="hud-label">Time</span><span id="hud-progress">0/11</span></div>
+        <div class="hud-item"><span class="hud-label">Nota</span><span id="hud-nota">—</span></div>
+        <div class="hud-item"><span class="hud-label">Sorteios</span><span id="hud-resorteios">0</span></div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <!-- Campo / escalação -->
+      <div class="pitch-wrap">
+        <div id="pitch" class="pitch"></div>
+      </div>
+
+      <!-- Elenco sorteado -->
+      <aside class="squad-wrap">
+        <div id="squad-card" class="squad-card"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ====================== TELA DE RESULTADO ====================== -->
+  <section id="screen-result" class="screen">
+    <div class="result-wrap">
+      <h2 class="result-head">Sua escalação dos sonhos</h2>
+      <div id="result-placar" class="result-placar">7 a 0</div>
+      <p id="result-verdict" class="result-verdict"></p>
+
+      <div class="result-media-box">
+        <span class="result-media-label">NOTA FINAL</span>
+        <span id="result-media" class="result-media">0.0</span>
+      </div>
+
+      <ul id="result-list" class="result-list"></ul>
+
+      <p class="result-meta">Re-sorteios usados: <strong id="result-resorteios">0</strong></p>
+
+      <div class="result-actions">
+        <button id="btn-share" class="btn btn-primary">📲 Compartilhar</button>
+        <button id="btn-restart" class="btn btn-ghost">🔁 Jogar de novo</button>
+        <button id="btn-home" class="btn btn-ghost">🏠 Início</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== MODAL ESCOLHA DE POSIÇÃO ====================== -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close">×</button>
+      <h3 id="modal-title">Escolha a posição</h3>
+      <p id="modal-sub" class="modal-sub"></p>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
